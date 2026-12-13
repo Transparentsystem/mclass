@@ -46,6 +46,10 @@ pipeline {
                 }
             }
         }
-        
+
+        stage('Remote Docker Build & Deploy') {
+            
+        }
+
     }
 }
