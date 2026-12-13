@@ -26,7 +26,7 @@ pipeline {
 
         stage('Maven Build') {
             steps {
-                sh 'mvn clean package -D skipTests'
+                sh 'mvn clean package -DskipTests'
             }
         }
 
