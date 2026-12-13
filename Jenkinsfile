@@ -15,6 +15,7 @@ pipeline {
         REMOTE_HOST = "13.210.223.164" // Spring 서버 IP 주소
 
         REMOTE_DIR = "/home/ec2-user/deploy" // Spring 서버 배포 경로
+        SSH_CREDENTIALS_ID="49b3e6a-e8f5-4763-a430-1517df1c2b37"
     }
 
     stages {
@@ -36,5 +37,15 @@ pipeline {
                 sh 'cp target/demo-0.0.1-SNAPSHOT.jar ${JAR_FILE_NAME}'
             }
         }
+
+        stage('Copy to Remote Server') {
+            steps {
+                sshagent (credentials: [env.SSH_CREDENTIALS_ID]) {
+                    sh "ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${REMOTE_USER}@${REMOTE_HOST} \"mkdir -p ${REMOTE_DIR}\""
+                    sh "scp -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null ${JAR_FILE_NAME} Dockerfile ${REMOTE_USER}@${REMOTE_HOST}:${REMOTE_DIR}/"
+                }
+            }
+        }
+        
     }
 }
