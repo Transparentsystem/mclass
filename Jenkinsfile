@@ -5,7 +5,11 @@ pipeline {
         maven 'maven 3.9.12' // Jenkins Tools에 등록한 이름
     }
 
-    environment {}
+    environment {
+        DOCKER_IMAGE = "demo-app"
+        CONTAINER_NAME = "springboot-container"
+        JAR_FILE_NAME = "app.jar"
+    }
 
     stages {
         stage('Git Checkout') {
