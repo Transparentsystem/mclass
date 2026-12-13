@@ -1,9 +1,8 @@
-
 pipeline {
-    agent any
+    agent any // 어떤 서버에서든 실행 가능
 
     tools {
-        maven 'maven 3.9.12'
+        maven 'maven 3.9.12' // Jenkins Tools에 등록한 이름
     }
 
     environment {
@@ -11,19 +10,21 @@ pipeline {
         CONTAINER_NAME = "springboot-container"
         JAR_FILE_NAME = "app.jar"
         PORT = "8081"
+        
+        REMOTE_USER = "ec2-user" // Spring 서버 사용자 이름
+        REMOTE_HOST = "13.210.223.164" // Spring 서버 IP 주소
 
-        REMOTE_USER = "ec2-user"
-        REMOTE_HOST = "13.210.223.164"
-        REMOTE_DIR = "/home/ec2-user/deploy"
+        REMOTE_DIR = "/home/ec2-user/deploy" // Spring 서버 배포 경로
     }
 
     stages {
         stage('Git Checkout') {
             steps {
+                // Jenkins가 연결된 Git 저장소에서 최신 코드 체크아웃
                 checkout scm
             }
         }
-
+            
         stage('Maven Build') {
             steps {
                 sh 'mvn clean package -DskipTests'
