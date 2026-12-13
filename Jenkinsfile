@@ -16,7 +16,7 @@ pipeline {
         REMOTE_HOST = "13.210.223.164"
         REMOTE_DIR = "/home/ec2-user/deploy"
 
-        SSH_CREDENTIALS_ID = "49b3e6a-e8f5-4763-a430-1517df1c2b37"
+        SSH_CREDENTIALS_ID = "949b3e6a-e8f5-4763-a430-1517df1c2b37"
     }
 
     stages {
