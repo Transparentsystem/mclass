@@ -23,7 +23,8 @@ pipeline {
                 // Jenkins가 연결된 Git 저장소에서 최신 코드 체크아웃
                 checkout scm
             }
-
+        }
+            
         stage('Maven Build') {
             steps {
                 sh 'mvn clean package -DskipTests'
