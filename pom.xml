@@ -50,6 +50,5 @@
 			</plugin>
 		</plugins>
 	</build>
-<!-- Jenkins 자동 배포 테스트 -->
 
 </project>
