@@ -23,6 +23,17 @@ pipeline {
                 // Jenkins가 연결된 Git 저장소에서 최신 코드 체크아웃
                 checkout scm
             }
+
+        stage('Maven Build') {
+            steps {
+                sh 'mvn clean package -D skipTests'
+            }
+        }
+
+        stage('Prepare Jar') {
+            steps {
+                sh 'cp target/demo-0.0.1-SNAPSHOT.jar {JAR_FILE_NAME}'
+            }
         }
     }
 }
